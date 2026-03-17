@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS_CORE | ELITE BACKEND ARCHITECT</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="cyber-theme">
+    
+    <!-- CRT & Scanlines -->
+    <div class="crt-overlay"></div>
+    <div class="vignette"></div>
+
+    <!-- Canvas Background -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Custom Cursor -->
+    <div class="cursor">
+        <div class="cursor-crosshair"></div>
+    </div>
+
+    <!-- Boot Sequence -->
+    <div id="boot-screen">
+        <div class="boot-content">
+            <div class="sys-logo">SYS_CORE <span class="blink">_</span></div>
+            <div class="boot-text" id="boot-log"></div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="boot-progress"></div>
+            </div>
+            <div class="auth-box fade-in hidden" id="auth-box">
+                <p>ACCESS GRANTED. DECRYPTING PAYLOAD...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Interface -->
+    <div id="game-ui" class="hidden">
+        
+        <!-- Navigation HUD -->
+        <nav class="hud-nav">
+            <div class="hud-logo glitch" data-text="SYS_CORE//v3.0.0">SYS_CORE//v3.0.0</div>
+            <ul class="nav-links">
+                <li><a href="#hero" class="cybr-btn">MAIN<span aria-hidden>_</span></a></li>
+                <li><a href="#stats" class="cybr-btn">STATS<span aria-hidden>_</span></a></li>
+                <li><a href="#missions" class="cybr-btn">LOGS<span aria-hidden>_</span></a></li>
+                <li><a href="#comm-link" class="cybr-btn">COMM<span aria-hidden>_</span></a></li>
+            </ul>
+        </nav>
+
+        <main class="content-wrapper">
+            
+            <!-- Hero Section -->
+            <section id="hero" class="hero-section">
+                <div class="hero-content">
+                    <div class="status-panel">
+                        <span class="status-dot blink"></span>
+                        <span class="status-text">NETWORK: SECURE | UPTIME: 99.99% | LEVEL: MAX</span>
+                    </div>
+                    
+                    <h1 class="main-title glitch" data-text="BACKEND_NINJA">BACKEND_NINJA</h1>
+                    <h2 class="sub-title typewriter">>>> ARCHITECTING SCALABLE REALITIES...</h2>
+                    
+                    <!-- Draggable Terminal -->
+                    <div class="terminal-box" id="draggable-terminal" data-aos="zoom-in" data-aos-duration="1500">
+                        <div class="terminal-header" id="terminal-header">
+                            <span><i class="fas fa-terminal"></i> root@server_core:~ </span>
+                            <div class="term-controls">
+                                <span class="t-btn min"></span>
+                                <span class="t-btn max"></span>
+                                <span class="t-btn close"></span>
+                            </div>
+                        </div>
+                        <div class="terminal-body" id="terminal-body">
+                            <p class="command-line">> ./initialize_profile.sh --force</p>
+                            <div class="output-text">
+                                <p>[ <span class="success-text">OK</span> ] Loading Microservices...</p>
+                                <p>[ <span class="success-text">OK</span> ] Optimizing SQL Queries...</p>
+                                <p>[ <span class="success-text">OK</span> ] Setting up Docker Swarm...</p>
+                                <p class="highlight-text">> I build servers that never sleep.</p>
+                            </div>
+                            <div class="action-buttons">
+                                <a href="#missions" class="neo-btn">VIEW_PROJECTS</a>
+                                <a href="#stats" class="neo-btn outline">INSPECT_SKILLS</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats & Skills -->
+            <section id="stats" class="stats-section">
+                <div class="section-header glitch-box">
+                    <h2 class="section-title">01 // COMBAT_STATS</h2>
+                </div>
+                
+                <div class="stats-container">
+                    <!-- Radar Chart Container -->
+                    <div class="chart-box" data-aos="fade-right">
+                        <canvas id="skillsRadar"></canvas>
+                        <div class="chart-overlay"></div>
+                    </div>
+
+                    <!-- Tech Inventory -->
+                    <div class="inventory-panel" data-aos="fade-left">
+                        <h3 class="panel-subtitle">>>> ARSENAL (LANGUAGES & TOOLS)</h3>
+                        <div class="hex-grid">
+                            <div class="hex" data-tooltip="Node.js: The Engine"><i class="fab fa-node-js"></i></div>
+                            <div class="hex" data-tooltip="Python: The Viper"><i class="fab fa-python"></i></div>
+                            <div class="hex active" data-tooltip="Docker: The Container"><i class="fab fa-docker"></i></div>
+                            <div class="hex" data-tooltip="PostgreSQL: The Vault"><i class="fas fa-database"></i></div>
+                            <div class="hex" data-tooltip="AWS: The Cloud Sky"><i class="fab fa-aws"></i></div>
+                            <div class="hex" data-tooltip="Git: The Timeline"><i class="fab fa-git-alt"></i></div>
+                            <div class="hex" data-tooltip="Linux: The Core OS"><i class="fab fa-linux"></i></div>
+                        </div>
+                        
+                        <div class="skill-bars-mini mt-4">
+                            <div class="mini-bar">
+                                <span class="label">System Architecture</span>
+                                <div class="bar-bg"><div class="bar-fill" style="width: 98%;"></div></div>
+                            </div>
+                            <div class="mini-bar">
+                                <span class="label">API Security (OAuth/JWT)</span>
+                                <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Missions / Projects -->
+            <section id="missions" class="missions-section">
+                <div class="section-header glitch-box">
+                    <h2 class="section-title">02 // ARCHIVE_LOGS</h2>
+                </div>
+                
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <!-- Quest 1 -->
+                    <div class="timeline-item left" data-aos="fade-right">
+                        <div class="timeline-dot blink"></div>
+                        <div class="quest-card elite">
+                            <div class="quest-corner tl"></div>
+                            <div class="quest-corner tr"></div>
+                            <div class="quest-corner bl"></div>
+                            <div class="quest-corner br"></div>
+                            <div class="quest-header">
+                                <span class="quest-rank s-class">CLASSIFIED: S-RANK</span>
+                                <span class="quest-date">2026.1</span>
+                            </div>
+                            <h3 class="quest-title text-glow">GLOBAL E-COMMERCE HUB</h3>
+                            <p class="quest-desc">Engineered an ultra-fast backend for a massive marketplace. Distributed systems handling 1M+ daily requests.</p>
+                            <div class="tech-stack">
+                                <span>NestJS</span><span>Kafka</span><span>PostgreSQL</span><span>Kubernetes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quest 2 -->
+                    <div class="timeline-item right" data-aos="fade-left" data-aos-delay="100">
+                        <div class="timeline-dot"></div>
+                        <div class="quest-card">
+                            <div class="quest-header">
+                                <span class="quest-rank a-class">MISSION: A-RANK</span>
+                                <span class="quest-date">2025.8</span>
+                            </div>
+                            <h3 class="quest-title text-glow">REAL-TIME SOCKET ENGINE</h3>
+                            <p class="quest-desc">High-frequency trading data synchronizer. Sub-millisecond latency using WebSockets and Redis Pub/Sub.</p>
+                            <div class="tech-stack">
+                                <span>Socket.io</span><span>Redis</span><span>Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quest 3 -->
+                    <div class="timeline-item left" data-aos="fade-right" data-aos-delay="200">
+                        <div class="timeline-dot"></div>
+                        <div class="quest-card warning">
+                            <div class="quest-header">
+                                <span class="quest-rank in-prog">STATUS: ONGOING</span>
+                                <span class="quest-date">CURRENT</span>
+                            </div>
+                            <h3 class="quest-title text-glow">SECURE FINTECH GATEWAY</h3>
+                            <p class="quest-desc">PCI-DSS compliant payment gateway integration with advanced rate-limiting and neural-net fraud detection hooks.</p>
+                            <div class="tech-stack">
+                                <span>Django</span><span>Stripe</span><span>Celery</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comm-Link -->
+            <section id="comm-link" class="contact-section">
+                <div class="section-header glitch-box center">
+                    <h2 class="section-title">03 // INITIATE_CONTACT</h2>
+                </div>
+                
+                <div class="comm-grid">
+                    <!-- Radar Display -->
+                    <div class="radar-scan" data-aos="zoom-in">
+                        <div class="radar">
+                            <div class="sweep"></div>
+                            <div class="target-1 target blink"></div>
+                            <div class="target-2 target"></div>
+                        </div>
+                        <p class="radar-text text-glow">LOCATING SIGNAL...</p>
+                    </div>
+                    
+                    <!-- Comm Terminal Form -->
+                    <div class="comm-terminal" data-aos="fade-left">
+                        <form class="comm-form">
+                            <div class="form-title">>> SEND_ENCRYPTED_PACKET</div>
+                            
+                            <div class="cyber-input-group">
+                                <input type="text" id="sender" required placeholder=" ">
+                                <label for="sender">ALIAS (NAME)</label>
+                                <span class="bottom-line"></span>
+                            </div>
+                            
+                            <div class="cyber-input-group">
+                                <input type="email" id="chan" required placeholder=" ">
+                                <label for="chan">RETURN_CHANNEL (EMAIL)</label>
+                                <span class="bottom-line"></span>
+                            </div>
+                            
+                            <div class="cyber-input-group">
+                                <textarea id="msg" required rows="4" placeholder=" "></textarea>
+                                <label for="msg">PAYLOAD_DATA (MESSAGE)</label>
+                                <span class="bottom-line"></span>
+                            </div>
+                            
+                            <button type="submit" class="cyber-btn-large">
+                                <span class="btn-text">TRANSMIT [ENTER]</span>
+                                <span class="btn-glitch"></span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="cyber-footer">
+            <div class="grid-overlay"></div>
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#" class="hacker-link">[ GITHUB ]</a>
+                    <a href="#" class="hacker-link">[ LINKEDIN ]</a>
+                    <a href="#" class="hacker-link">[ TELEGRAM ]</a>
+                </div>
+                <p class="copyright">SYS_CORE SYSTEM © 2026 // BACKEND_NINJA // END OF LINE.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
